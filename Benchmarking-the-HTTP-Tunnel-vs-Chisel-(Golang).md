@@ -44,7 +44,7 @@ First of all, let's see how much load can be generated directly to `nginx` and t
 A single instance of `perf-gauge` generates `~18,000-20,000 rps` at most, that's why we need to launch two of them:
 
 ```
-for i in 1..2
+for i in {1..2}
 do
 cgexec -g cpuset:perfgauge --sticky \
         perf-gauge \
@@ -121,7 +121,7 @@ cgexec -g cpuset:httptunnel http-tunnel --bind 0.0.0.0:8080 http
 And then run the `perf-gauge`:
 
 ```
-for i in 1..2
+for i in {1..2}
 do
 cgexec -g cpuset:perfgauge --sticky \
         perf-gauge \
@@ -183,7 +183,7 @@ cgexec -g cpuset:chisel --sticky ./chisel server --port 8081 --proxy https://loc
 And then again run `perf-gauge`:
 
 ```
-for i in 1..2
+for i in {1..2}
 do
 cgexec -g cpuset:perfgauge --sticky \
         perf-gauge \
