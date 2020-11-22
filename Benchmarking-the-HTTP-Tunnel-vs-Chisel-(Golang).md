@@ -53,12 +53,23 @@ cgexec -g cpuset:perfgauge --sticky \
              --max_iter 5 \
              --duration 60s \
              --name nginx-direct \
-             ----prometheus $PROMETHEUS_HOST:9091 \
+             --prometheus $PROMETHEUS_HOST:9091 \
              http https://local-nginx.org/10kb --conn_reuse --ignore_cert &
 done
 ```
 
-which prints something like this:
+Let me explain the parameters:
+
+* `--concurrency 4` - four clients generating load concurrently
+* `--duration 60s` - step duration `60s`
+* `--rate 1000 --rate_step 1000 --rate_max 15000` - start with rate 1000 rps, then add 1000 rps after each step until it reaches 15k.
+* `--max_iter 5` - once the max rate is achieved, do `5` iterations at this max rate
+* `--name nginx-direct` - name of the test (used for reporting metrics)
+* `--prometheus $PROMETHEUS_HOST:9091` - push-gateway `host:port` to send metrics to Prometheus.
+* `http https://local-nginx.org/10kb --conn_reuse --ignore_cert` - run in `http` mode to the given endpoint, reusing connections and not checking TLS certs. 
+
+
+Which prints something like this:
 
 ```
 Test: nginx-direct
@@ -114,7 +125,7 @@ cgexec -g cpuset:perfgauge --sticky \
              --max_iter 5 \
              --duration 6s \
              --name http-tunnel-rust \
-             ----prometheus $PROMETHEUS_HOST:9091 \
+             --prometheus $PROMETHEUS_HOST:9091 \
              http https://local-nginx.org/10kb --conn_reuse --ignore_cert \
              --tunnel http://localhost:8080 &
 done
@@ -176,7 +187,7 @@ cgexec -g cpuset:perfgauge --sticky \
              --max_iter 5 \
              --duration 60s \
              --name chisel \
-             ----prometheus $PROMETHEUS_HOST:9091 \
+             --prometheus $PROMETHEUS_HOST:9091 \
              http https://localhost:8081 --conn_reuse --ignore_cert &
 done
 ```
