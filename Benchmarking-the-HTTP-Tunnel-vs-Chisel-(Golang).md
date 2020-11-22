@@ -226,5 +226,5 @@ Okay, the max throughput was around `7.5k rps` and the latencies are substantial
 |   | p50  | p90   | p99   | p99.99  |  Throughput |
 |---|---|---|---|---|---|
 | Baseline Nginx   |  226µs | 315µs | 1732µs  | 2161µs  | 25.97k  |
-| Http-Tunnel (Rust)  |  315µs | 562  |  1791µs |  2368µs | 19.53k  |
+| Http-Tunnel (Rust)  |  315µs | 562µs  |  1791µs |  2368µs | 19.53k  |
 | Chisel (Golang)  | 949µs  | 1655µs  | 2798µs  | 4735µs  | 7.51k  |
