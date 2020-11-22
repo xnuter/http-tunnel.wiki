@@ -1,6 +1,6 @@
 ### Methodology
 
-Using an 8-cores instance with the following cpu-sets to isolate components, but at the same time minimize network costs:
+Using an 8-cores instance with the following cpu-sets to isolate components, but at the same time to avoid rule out network delays/noise:
 
 * Cores 0-1: nginx (serves `10kb` of payload per request)
 * Cores 2-3: HTTP proxy (either HTTP Tunnel or Chisel)
