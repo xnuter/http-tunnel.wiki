@@ -97,6 +97,11 @@ and in Kibana we can see:
 
 ![](https://raw.githubusercontent.com/xnuter/http-tunnel/master/misc/benchmarks/baseline-nginx.png)
 
+Let me briefly explain the graph:
+
+* RPS (on the right) goes up from 1000 rps to ~25k (the maximum it can)
+* On the left you can see how `p50`, `p90` and `p99` change with the request rate.
+
 So the max RPS was ~26k. Also we can see that while `p50` and `p90` were stable while the load was growing from `1k rsp` to `26k rps`, `p99` went up from `~500µs` to `~1,700µs` (i.e. `1.7ms`).
 
 Okay, let's now see how placing a proxy in between `perf-gauge` and `nginx` would affect latency and throughput.
