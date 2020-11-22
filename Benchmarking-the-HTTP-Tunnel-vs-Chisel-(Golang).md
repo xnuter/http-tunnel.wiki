@@ -1,10 +1,10 @@
 ### Methodology
 
-Using an 8-cores instance with the following cpu-sets to isolate components, but at the same time to avoid rule out network delays/noise:
+Using an 8-cores instance with the following CPU-sets to isolate components, but at the same time to avoid rule out network delays/noise:
 
-* Cores 0-1: nginx (serves `10kb` of payload per request)
+* Cores 0-1: Nginx (serves `10kb` of payload per request)
 * Cores 2-3: HTTP proxy (either HTTP Tunnel or Chisel)
-* Cores 4-7: [perf-gauge](https://github.com/xnuter/perf-gauge) - load generator.
+* Cores 4-7: [perf-gauge](https://github.com/xnuter/perf-gauge) - the generator of load.
 
 ### Nginx configuration
 
@@ -29,8 +29,8 @@ echo 0 > /sys/fs/cgroup/cpuset/perfgauge/cpuset.mems
 
 ### Prometheus
 
-`perf-gauge` can emit metrics to `Prometheus`. To launch a stack you can use https://github.com/xnuter/prom-stack
-I just forked `prom-stack` and removed anything but `prometheus`, `push-gateway` and `kibana`. You can clone the stack and just launch `make`.
+`perf-gauge` can emit metrics to `Prometheus.` To launch a stack, you can use https://github.com/xnuter/prom-stack
+I just forked `prom-stack` and removed anything but `prometheus,` `push-gateway` and `kibana.` You can clone the stack and launch `make.`
 
 Then set the variable with the host, for instance:
 
@@ -40,7 +40,7 @@ export PROMETHEUS_HOST=10.138.0.2
 
 ### Baseline 
 
-First of all, let's see how much load can be generated directly to `nginx` as well as what the latency numbers are.
+First of all, let's see how much load can be generated directly to `nginx` and the latency numbers.
 A single instance of `perf-gauge` generates `~18,000-20,000 rps` at most, that's why we need to launch two of them:
 
 ```
@@ -64,7 +64,7 @@ Let me explain the parameters:
 * `--duration 60s` - step duration `60s`
 * `--rate 1000 --rate_step 1000 --rate_max 15000` - start with rate 1000 rps, then add 1000 rps after each step until it reaches 15k.
 * `--max_iter 5` - once the max rate is achieved, do `5` iterations at this max rate
-* `--name nginx-direct` - name of the test (used for reporting metrics)
+* `--name nginx-direct` - the name of the test (used for reporting metrics)
 * `--prometheus $PROMETHEUS_HOST:9091` - push-gateway `host:port` to send metrics to Prometheus.
 * `http https://local-nginx.org/10kb --conn_reuse --ignore_cert` - run in `http` mode to the given endpoint, reusing connections and not checking TLS certs. 
 
@@ -93,18 +93,18 @@ Mean   :  296µs
 StdDev :  273µs
 ```
 
-and in Kibana we can see:
+and in Kibana, we can see:
 
 ![](https://raw.githubusercontent.com/xnuter/http-tunnel/master/misc/benchmarks/baseline-nginx.png)
 
 Let me briefly explain the graph:
 
 * RPS (on the right) goes up from 1000 rps to ~25k (the maximum it can)
-* On the left you can see how `p50`, `p90` and `p99` change with the request rate.
+* On the left, you can see how `p50`, `p90`, and `p99` change with the request rate.
 
-So the max RPS was ~26k. Also we can see that while `p50` and `p90` were stable while the load was growing from `1k rsp` to `26k rps`, `p99` went up from `~500µs` to `~1,700µs` (i.e. `1.7ms`).
+So the max RPS was ~26k. We can also see that while `p50` and `p90` were stable while the load was growing from `1k rps` to `26k rps`, `p99` went up from `~500µs` to `~1,700µs` (i.e. `1.7ms`).
 
-Okay, let's now see how placing a proxy in between `perf-gauge` and `nginx` would affect latency and throughput.
+Okay, let's now see how placing a proxy between `perf-gauge` and `nginx` would affect latency and throughput.
 
 ### HTTP Tunnel benchmark
 
@@ -136,7 +136,7 @@ cgexec -g cpuset:perfgauge --sticky \
 done
 ```
 
-At the end we'll get something like:
+In the end, we'll get something like:
 
 ```
 Test: http-tunnel-rust
@@ -164,7 +164,7 @@ and metrics reported to Prometheus:
 
 ![](https://raw.githubusercontent.com/xnuter/http-tunnel/master/misc/benchmarks/http-tunnel-rust.png)
 
-So we can see, that the max throughput went down to `~19,5k rps`, `p50` went up from `226µs` to `315µs`, `p90` from `428µs` to `562µs`, while `p99` was roughly the same (however the `p99.99` also went up `~200µs`). 
+So we can see that the max throughput went down to `~19,5k rps`, `p50` went up from `226µs` to `315µs`, `p90` from `428µs` to `562µs`, while `p99` was roughly the same (however the `p99.99` also went up `~200µs`). 
 
 Okay, it's not free but seems to be acceptable. Let's see what is `chisel` tax.
 
@@ -224,7 +224,7 @@ and
 
 ![](https://raw.githubusercontent.com/xnuter/http-tunnel/master/misc/benchmarks/chisel.png)
 
-Okay, the max throughput was around `7.5k rps` and the latencies are substantially higher. Let's summarize it.
+Okay, the max throughput was around `7.5k rps,` and the latencies are substantially higher. Let's summarize it.
 
 ### Summary
 
