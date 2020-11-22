@@ -95,7 +95,7 @@ StdDev :  273µs
 
 and in Kibana, we can see:
 
-![](https://raw.githubusercontent.com/xnuter/http-tunnel/master/misc/benchmarks/baseline-nginx.png)
+![](https://raw.githubusercontent.com/xnuter/http-tunnel/main/misc/benchmarks/baseline-nginx.png)
 
 Let me briefly explain the graph:
 
@@ -162,7 +162,7 @@ StdDev :  283µs
 
 and metrics reported to Prometheus:
 
-![](https://raw.githubusercontent.com/xnuter/http-tunnel/master/misc/benchmarks/http-tunnel-rust.png)
+![](https://raw.githubusercontent.com/xnuter/http-tunnel/main/misc/benchmarks/http-tunnel-rust.png)
 
 So we can see that the max throughput went down to `~19,5k rps`, `p50` went up from `226µs` to `315µs`, `p90` from `428µs` to `562µs`, while `p99` was roughly the same (however the `p99.99` also went up `~200µs`). 
 
@@ -222,7 +222,7 @@ StdDev :  491µs
 
 and
 
-![](https://raw.githubusercontent.com/xnuter/http-tunnel/master/misc/benchmarks/chisel.png)
+![](https://raw.githubusercontent.com/xnuter/http-tunnel/main/misc/benchmarks/chisel.png)
 
 Okay, the max throughput was around `7.5k rps,` and the latencies are substantially higher. Let's summarize it.
 
