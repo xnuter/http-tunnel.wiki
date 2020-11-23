@@ -1,1 +1,1 @@
-Welcome to the http-tunnel wiki!
+See [Benchmarks](https://github.com/xnuter/http-tunnel/wiki/Benchmarking-the-HTTP-Tunnel-vs-Chisel-(Golang))
