@@ -9,6 +9,7 @@
   * [Summary](#summary)
 - [Tail latencies](#tail-latencies)
 - [Highest TPS](#highest-tps)
+- [No connection re-use](#no-connection-reuse)
 - [Conclusion](#conclusion)
 
 ## Methodology
@@ -328,6 +329,25 @@ The `p99` latency surplus is the largest for the `tcp-proxy-golang`:
 And the same for the tail latencies:
 
 ![](https://raw.githubusercontent.com/xnuter/perf-gauge/main/examples/prom/compare-all-tail-latency-highest-tps.png)
+
+## No-connection reuse
+
+The difference in the tail latency might be partially explained by more expensive connection establishment.
+Let's run benchmarks without connection reuse (just removing the `--conn_reuse` parameter and changing the max rate to `3,5k TPS`,
+which can be handled by all three services).
+
+![](https://raw.githubusercontent.com/xnuter/perf-gauge/main/examples/prom/comare-all-no-connection-reuse.png)
+
+As we can see, indeed the difference became more prominent:
+
+| | p50  | p90  | p99 | tm99 |
+|---|---|---|---|---|
+| Baseline Nginx  |  921µs | 1,385µs | 1,938µs | 959µs |
+| Http-Tunnel (Rust) |  1,920µs | 2,589µs | 3,845µs | 1,977µs |
+| Tcp-Proxy (Golang) | 2,280µs  | 4,244µs | 6,642µs  | 2,543µs |
+
+(*) `tm99` - `truncated mean 99` - the mean value of all values, without the top and the bottom `1%`. 
+
 
 ## Conclusion
 
